@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Isa 💘</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <!-- Pantalla 1: pregunta -->
+    <section id="screen-question" class="screen active">
+      <div class="card">
+        <h1 id="questionTitle">Isa mi amor ¿quieres ser mi san valentin?</h1>
+        <p id="subTitle" class="subtitle">💘</p>
+
+        <div class="buttons">
+          <button id="btnYes" class="btn yes">Sí</button>
+          <button id="btnNo" class="btn no">No</button>
+        </div>
+
+        <p class="hint">Tip: Si estás en celular, ponlo en pantalla completa para que se vea más lindo.</p>
+      </div>
+    </section>
+
+    <!-- Pantalla 2: final -->
+    <section id="screen-final" class="screen">
+      <div class="final-wrap">
+        <div class="left">
+          <h2 class="big">Sabía que dirías que sí 💖</h2>
+          <canvas id="treeCanvas"></canvas>
+        </div>
+
+        <div class="right">
+          <div class="note">
+            <div id="typewriter" class="typewriter"></div>
+            <div class="cursor" aria-hidden="true"></div>
+          </div>
+
+          <div class="counter">
+            <div class="counter-title">Mi media naranja la conocí hace</div>
+            <div id="sinceText" class="since"></div>
+            <div class="since-sub">Desde el 10 de junio de 2025 🧡</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        Hecho con amor 💘
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

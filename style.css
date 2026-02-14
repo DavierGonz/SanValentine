@@ -1,0 +1,234 @@
+:root{
+  --bg1:#0b0b14;
+  --bg2:#17172b;
+  --card:#121225cc;
+  --text:#f6f6ff;
+  --muted:#c9c9e6;
+  --pink:#ff4d8d;
+  --red:#ff2d55;
+  --green:#35d07f;
+  --shadow: 0 12px 40px rgba(0,0,0,.35);
+}
+
+*{ box-sizing:border-box; }
+html, body{ height:100%; margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial; color:var(--text); }
+
+body{
+  background: radial-gradient(1200px 800px at 20% 10%, #2a1b44 0%, transparent 55%),
+              radial-gradient(900px 700px at 80% 20%, #3b1030 0%, transparent 60%),
+              linear-gradient(160deg, var(--bg1), var(--bg2));
+  display:flex;
+  align-items:flex-start;   /* ✅ antes center */
+  justify-content:center;
+  padding:16px;
+}
+
+.app{ width:min(1050px, 100%); }
+
+.screen{ display:none; width:100%; }
+.screen.active{ display:block; animation: fadeIn .35s ease-out; }
+
+@keyframes fadeIn{
+  from{ opacity:0; transform: translateY(8px); }
+  to{ opacity:1; transform: translateY(0); }
+}
+
+.card{
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: 22px 18px;
+  text-align:center;
+  backdrop-filter: blur(10px);
+}
+
+h1{
+  margin: 0 0 10px;
+  font-size: clamp(22px, 5vw, 38px);
+  line-height:1.12;
+}
+
+.subtitle{
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.buttons{
+  display:flex;
+  gap: 12px;
+  justify-content:center;
+  flex-wrap:wrap;
+  padding: 10px 0 4px;
+}
+
+.btn{
+  border:0;
+  border-radius: 16px;
+  padding: 14px 20px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor:pointer;
+  box-shadow: 0 10px 25px rgba(0,0,0,.25);
+  transition: transform .12s ease, filter .12s ease, opacity .12s ease;
+  min-width: 120px;
+}
+
+.btn:active{ transform: scale(.98); }
+
+.btn.yes{
+  background: linear-gradient(135deg, #ff5aa5, #ff2d55);
+  color: white;
+}
+
+.btn.no{
+  background: rgba(255,255,255,.08);
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,.12);
+}
+
+.hint{
+  margin: 14px 0 0;
+  color: rgba(255,255,255,.65);
+  font-size: 13px;
+}
+
+.final-wrap{
+  display:grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: start; /* ✅ */
+}
+
+@media (min-width: 860px){
+  .final-wrap{
+    grid-template-columns: 1fr 1fr;
+    align-items:start;
+  }
+}
+
+.left, .right{
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: 18px;
+  backdrop-filter: blur(10px);
+}
+
+.big{
+  margin: 0 0 12px;
+  font-size: clamp(22px, 4.8vw, 34px);
+}
+
+canvas{
+  width: 100%;
+  height: min(520px, 62vh);
+  display: block;
+  border-radius: 18px;
+  background: rgba(0,0,0,.18);
+  border: 1px solid rgba(255,255,255,.06);
+}
+
+.note{
+  position: relative;
+  padding: 16px 16px 18px;
+  border-radius: 18px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.08);
+  min-height: 140px;
+}
+
+.typewriter{
+  font-size: 18px;
+  line-height: 1.55;
+  color: rgba(255,255,255,.92);
+  white-space: pre-wrap;
+}
+
+.cursor{
+  display:inline-block;
+  width: 10px;
+  height: 18px;
+  margin-left: 6px;
+  background: rgba(255,255,255,.75);
+  border-radius: 3px;
+  animation: blink .9s infinite;
+  vertical-align: middle;
+}
+
+@keyframes blink{
+  0%, 40%{ opacity:1; }
+  50%, 100%{ opacity:0; }
+}
+
+.counter{
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(0,0,0,.18);
+  border: 1px solid rgba(255,255,255,.06);
+}
+
+.counter-title{
+  font-weight: 800;
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.since{
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: .2px;
+}
+
+.since-sub{
+  margin-top: 6px;
+  color: rgba(255,255,255,.65);
+  font-size: 13px;
+}
+
+.footer{
+  margin-top: 14px;
+  text-align:center;
+  color: rgba(255,255,255,.65);
+  font-size: 13px;
+}
+
+/* animación de “Sí” creciendo */
+.pulse{
+  animation: pulse .22s ease-out;
+}
+@keyframes pulse{
+  from{ transform: scale(1); }
+  to{ transform: scale(1.04); }
+}
+
+/* ✅ Fix mobile: que el título no se pierda y el canvas no se coma todo */
+@media (max-width: 520px){
+  body{
+    padding: 10px;
+  }
+
+  .left{
+    padding-top: 14px;
+  }
+
+  .big{
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    padding: 10px 10px;
+    margin: 0 0 10px;
+    background: rgba(18,18,37,.92);
+    border-radius: 14px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,.08);
+  }
+
+  canvas{
+    height: 360px;     /* ✅ limita el alto */
+    max-height: 50vh;  /* ✅ evita que tape todo */
+  }
+}
